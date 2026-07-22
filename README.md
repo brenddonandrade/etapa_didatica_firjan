@@ -1,20 +1,73 @@
-# Sistema de Faturamento - Demonstração POO e Testes Unitários
+# Etapa Firjan 
 
-Este repositório demonstra a aplicação de **Programação Orientada a Objetos (POO)** para resolver problemas de regras de negócio variáveis (diferentes métodos de pagamento) e como esse paradigma facilita a criação de testes unitários isolados e confiáveis.
+Este documento foi desenhado com foco no ensino e na avaliação, explicando detalhadamente os conceitos e guiando o avaliador na execução através de um ambiente moderno e eficiente com o gerenciador de pacotes `uv`.
 
-## 🚀 Como executar os testes
+```markdown
+# Sistema de Veículos - Fundamentos da POO com Python
 
-1. Clone o repositório.
-2. Instale o Pytest (preferencialmente em um ambiente virtual, considerando o uv como gerenciador):
-   `uv init & uv sync`
-3. Na raiz do projeto, rode os testes com detalhamento:
-   `python ./src/main.py`
+Este projeto foi desenvolvido como demonstração técnica para processos seletivos. O objetivo é apresentar de forma didática os quatro pilares da Programação Orientada a Objetos (POO) utilizando a linguagem Python, através da modelagem de um sistema de veículos.
 
-## 🧠 Por que POO facilita os testes neste cenário?
+## 📚 Conceitos Abordados
 
-Se usássemos uma abordagem procedural (uma única função com vários `if/elif` para validar o método de pagamento), nossos testes seriam frágeis. Uma alteração na regra do PIX poderia acidentalmente quebrar a lógica do Boleto se a indentação ou a ordem das condições fosse alterada. 
+O código foi estruturado para demonstrar na prática os seguintes fundamentos:
 
-Ao aplicar POO:
-- **Isolamento Total:** A classe `PagamentoPix` não sabe que a classe `PagamentoBoleto` existe. Os testes de uma não interferem na outra.
-- **Cobertura Clara:** É muito mais fácil garantir que cobrimos 100% do código. Testamos o objeto em seus estados válidos (sem atraso) e inválidos (com atraso).
-- **Escalabilidade Segura:** Se a empresa solicitar a adição de pagamentos por `CartaoDeCredito` amanhã, criaremos uma nova classe e um novo bloco de testes. Nenhum teste existente do Pix ou do Boleto precisará ser modificado, respeitando o princípio *Open/Closed* do SOLID.
+*   **Abstração:** Implementada através da classe `Veiculo` no arquivo `veiculo.py`. Ela utiliza o módulo `abc` para definir uma classe que não pode ser instanciada diretamente, servindo apenas como um molde (contrato) para outros veículos. O método `abastecer` é um `@abstractmethod`, forçando as classes filhas a implementarem essa funcionalidade.
+*   **Encapsulamento:** Os atributos da classe `Veiculo` são protegidos usando um sublinhado (ex: `_marca`, `_tanque`), indicando que não devem ser acessados diretamente de fora da classe. Para manipular esses dados de forma segura, foram criados métodos acessadores (getters) e modificadores (setters), como `get_velocidade()` e `set_tanque()`.
+*   **Herança:** As classes `Carro`, `Moto`, `Caminhao` e `Aviao` herdam as características (atributos e métodos) da classe pai `Veiculo` utilizando `super().__init__()`. Por exemplo, a classe `Carro` reaproveita a estrutura básica e adiciona atributos específicos, como `portas`.
+*   **Polimorfismo:** O método `abastecer(litros)` é implementado de maneira distinta em cada classe filha. Enquanto um `Carro` é abastecido com etanol, uma `Moto` é abastecida com gasolina, e um `Aviao` recebe diesel de aviação. Uma mesma chamada de método produz resultados diferentes dependendo do objeto que a invoca.
+
+## 🗂️ Estrutura do Projeto
+
+```text
+.
+├── codigos
+│   └── src
+│       ├── main.py             # Script principal de demonstração
+│       └── models
+│           ├── veiculo.py      # Classe Abstrata (Mãe)
+│           ├── carro.py        # Classe Filha
+│           ├── moto.py         # Classe Filha
+│           ├── caminhao.py     # Classe Filha
+│           └── aviao.py        # Classe Filha
+├── pyproject.toml
+├── README.md
+└── uv.lock
+
+```
+
+## 🚀 Como testar e executar o projeto
+
+Para garantir a melhor performance e isolamento de dependências, este projeto utiliza o gerenciador de pacotes e ambientes virtuais **uv**.
+
+### Pré-requisitos
+
+Certifique-se de ter o `uv` instalado no seu sistema, o que traz bastante agilidade e otimização para gerenciar o ambiente Python. Caso não tenha, instale via shell:
+
+```bash
+curl -LsSf [https://astral.sh/uv/install.sh](https://astral.sh/uv/install.sh) | sh
+
+```
+
+*(Para Windows, utilize: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`)*
+
+### Passo 1: Preparando o ambiente
+
+Navegue até a raiz do projeto e sincronize o ambiente virtual. O `uv` criará automaticamente o ambiente (`.venv`) e fará a leitura do arquivo `pyproject.toml` e `uv.lock`.
+
+```bash
+uv sync
+
+```
+
+### Passo 2: Executando o código
+
+Com o ambiente configurado, basta rodar o arquivo principal para ver a POO em funcionamento no terminal:
+
+```bash
+uv run python codigos/src/main.py
+
+```
+
+### O que você verá no terminal:
+
+Ao rodar o script, o sistema irá instanciar diferentes veículos, agrupá-los e simular o abastecimento, provando o funcionamento do polimorfismo e dos métodos herdados e específicos.
